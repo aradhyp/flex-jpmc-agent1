@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FLEX — Financial Liberator and Enablement Xcaliber. A minimal financial enablement agent for 16–19-year-old young earners." />
+  <title>FLEX | Financial Liberator and Enablement Xcaliber</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="site-header">
+    <a href="#top" class="brand" aria-label="FLEX home">
+      <span class="brand-mark">F</span>
+      <span>
+        <strong>FLEX</strong>
+        <small>Financial Liberator & Enablement Xcaliber</small>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#coach">Agent</a>
+      <a href="#products">JPMC Products</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#demo">Demo</a>
+    </nav>
+    <a class="ghost-button" href="#coach">Start</a>
+  </header>
+
+  <main id="top">
+    <section class="hero section-grid">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span></span> Built for young earners aged 16–19</div>
+        <h1>Turn your first paycheck into your first financial power move.</h1>
+        <p class="hero-subtitle">
+          FLEX is a Gen Z financial enablement agent that helps high-school and college-bound earners budget, save, and choose age-fit JPMC digital products without friction.
+        </p>
+        <div class="hero-actions">
+          <a href="#coach" class="primary-button">Launch FLEX Check</a>
+          <a href="#roadmap" class="secondary-button">See Money Roadmap</a>
+        </div>
+        <div class="trust-row" aria-label="FLEX focus areas">
+          <span>Earn</span>
+          <span>Spend</span>
+          <span>Save</span>
+          <span>Protect</span>
+          <span>Build</span>
+        </div>
+      </div>
+
+      <div class="phone-frame reveal delay-1" aria-label="FLEX app preview">
+        <div class="phone-status">
+          <span>9:41</span>
+          <span>● ● ●</span>
+        </div>
+        <div class="app-card hero-card">
+          <div class="mini-logo">FLEX</div>
+          <h2>Your money vibe check</h2>
+          <p>Tell FLEX your age, income, and goal. Get a safe next step in seconds.</p>
+          <div class="score-orb">
+            <span id="heroScore">72</span>
+            <small>Flex Score</small>
+          </div>
+          <div class="mini-stats">
+            <div><strong>$120</strong><span>save this month</span></div>
+            <div><strong>3</strong><span>smart moves</span></div>
+          </div>
+        </div>
+        <div class="floating-pill pill-one">No overdraft drama</div>
+        <div class="floating-pill pill-two">Savings on autopilot</div>
+      </div>
+    </section>
+
+    <section class="section" id="coach">
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span></span> Interactive agent</p>
+        <h2>FLEX recommends the next best financial step.</h2>
+        <p>Simple questions. Clear routing. Age-aware suggestions for young earners who are still building confidence.</p>
+      </div>
+
+      <div class="coach-layout">
+        <form class="coach-panel reveal" id="flexForm">
+          <label>
+            Your age
+            <select id="age" aria-label="Select your age">
+              <option value="16">16</option>
+              <option value="17">17</option>
+              <option value="18">18</option>
+              <option value="19">19</option>
+            </select>
+          </label>
+
+          <label>
+            Monthly income
+            <div class="input-wrap">
+              <span>$</span>
+              <input id="income" type="number" min="0" max="10000" step="25" value="600" aria-label="Monthly income in dollars" />
+            </div>
+          </label>
+
+          <label>
+            Main goal
+            <select id="goal" aria-label="Select your financial goal">
+              <option value="college">College setup</option>
+              <option value="emergency">Emergency fund</option>
+              <option value="car">First car</option>
+              <option value="credit">Credit readiness</option>
+              <option value="move">Move-out fund</option>
+            </select>
+          </label>
+
+          <label class="toggle-row">
+            <input id="guardian" type="checkbox" checked />
+            <span>Parent/guardian can help with account setup</span>
+          </label>
+
+          <button type="button" class="primary-button full" id="runAgent">Generate FLEX plan</button>
+        </form>
+
+        <article class="result-panel reveal delay-1" aria-live="polite">
+          <div class="result-header">
+            <span class="result-badge" id="pathBadge">Teen Starter Path</span>
+            <span id="confidence">Smart fit: 94%</span>
+          </div>
+          <h3 id="resultTitle">Your age-safe money setup</h3>
+          <p id="resultCopy">FLEX recommends a parent-supported checking setup, automatic savings, and a simple weekly spending limit.</p>
+
+          <div class="money-split">
+            <div>
+              <small>Essentials</small>
+              <strong id="needsAmt">$300</strong>
+            </div>
+            <div>
+              <small>Flexible</small>
+              <strong id="wantsAmt">$180</strong>
+            </div>
+            <div>
+              <small>Future</small>
+              <strong id="saveAmt">$120</strong>
+            </div>
+          </div>
+
+          <div class="recommendation-box">
+            <h4>Recommended JPMC digital path</h4>
+            <ul id="productList"></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section product-section" id="products">
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span></span> Product enablement</p>
+        <h2>JPMC digital products mapped to real youth needs.</h2>
+        <p>FLEX avoids random product pushing. It uses age, income stage, and goal context to recommend the right next step.</p>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card reveal">
+          <div class="card-icon">🏫</div>
+          <h3>Chase High School Checking℠</h3>
+          <p>For teens who need a parent/guardian-supported account while learning direct deposit, debit use, and everyday money control.</p>
+          <span>Best fit: ages 16–17</span>
+        </article>
+        <article class="product-card reveal delay-1">
+          <div class="card-icon">🛡️</div>
+          <h3>Chase Secure Banking℠</h3>
+          <p>A simple checking path for young earners who want predictable banking, direct deposit, and reduced overdraft anxiety.</p>
+          <span>Best fit: ages 17–19</span>
+        </article>
+        <article class="product-card reveal delay-2">
+          <div class="card-icon">⚡</div>
+          <h3>Chase Autosave</h3>
+          <p>Turns saving into a background habit by moving money from checking to savings on a schedule or deposit trigger.</p>
+          <span>Best fit: all FLEX users</span>
+        </article>
+        <article class="product-card reveal delay-3">
+          <div class="card-icon">📈</div>
+          <h3>Chase Credit Journey®</h3>
+          <p>Helps 18–19-year-olds understand credit scores before rent, car financing, student loans, or future credit decisions.</p>
+          <span>Best fit: 18+ credit education</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section roadmap-section" id="roadmap">
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span></span> American Dream ladder</p>
+        <h2>Financial sustainability made visible.</h2>
+      </div>
+      <div class="roadmap">
+        <div class="road-step reveal"><span>01</span><strong>First income</strong><p>Know where money lands.</p></div>
+        <div class="road-step reveal"><span>02</span><strong>Budget rhythm</strong><p>Split every paycheck.</p></div>
+        <div class="road-step reveal"><span>03</span><strong>Safety cushion</strong><p>Build a $500 starter fund.</p></div>
+        <div class="road-step reveal"><span>04</span><strong>Auto-save</strong><p>Make discipline automatic.</p></div>
+        <div class="road-step reveal"><span>05</span><strong>Credit literacy</strong><p>Understand score drivers.</p></div>
+        <div class="road-step reveal"><span>06</span><strong>College mobility</strong><p>Plan laptop, books, commute.</p></div>
+        <div class="road-step reveal"><span>07</span><strong>Future flex</strong><p>Prepare for rent, car, or business.</p></div>
+      </div>
+    </section>
+
+    <section class="section demo-section" id="demo">
+      <div class="chat-card reveal">
+        <div class="chat-header">
+          <span class="avatar">F</span>
+          <div>
+            <strong>FLEX Agent</strong>
+            <small>Online • money coach mode</small>
+          </div>
+        </div>
+        <div class="chat-bubble bot">You earned $600 this month. Want a low-stress split?</div>
+        <div class="chat-bubble user">Yes. I’m 17 and saving for college.</div>
+        <div class="chat-bubble bot">Great. FLEX suggests $300 essentials, $180 flexible spending, and $120 savings. Since you’re under 18, ask a parent/guardian about Chase High School Checking and turn on Autosave for your college fund.</div>
+      </div>
+
+      <div class="impact-card reveal delay-1">
+        <p class="eyebrow"><span></span> MVP metrics</p>
+        <h2>Designed for adoption, not complexity.</h2>
+        <div class="metric-grid">
+          <div><strong>80%+</strong><span>onboarding target</span></div>
+          <div><strong>40%+</strong><span>savings goal creation</span></div>
+          <div><strong>60%+</strong><span>budget completion</span></div>
+          <div><strong>35%+</strong><span>credit learning completion</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>FLEX</strong>
+      <p>Concept prototype for financial enablement. Not an official JPMC or Chase product.</p>
+    </div>
+    <p class="disclaimer">Product availability, eligibility, fees, and terms can change. Users should verify details on official Chase/JPMC pages before opening any account.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
